@@ -55,7 +55,7 @@ class SistemaExpertoGPU:
         self.expert.build('(defrule ia-medio (usuario (uso "IA") (presupuesto "medio")) => (assert (recomendacion (gpu "RTX 3080 (10GB VRAM) o RTX 3090 (24GB VRAM)"))))')
         
         # Presupuesto alto
-        self.expert.build('(defrule ia-alto (usuario (uso "IA") (presupuesto "alto")) => (assert (recomendacion (gpu "RTX 4090 (24GB VRAM, ideal IA avanzada)"))))')
+        self.expert.build('(defrule ia-alto (usuario (uso "IA") (presupuesto "alto")) => (assert (recomendacion (gpu "RTX 5090 (32GB VRAM GDDR7, ideal IA avanzada)"))))')
     
     def obtener_recomendacion(self, uso: str, presupuesto: str, resolucion: str = "1080p") -> str:
         """
@@ -105,3 +105,7 @@ class SistemaExpertoGPU:
             return f"ia-{presupuesto}"
         else:
             return "regla-desconocida"
+
+    def obtener_hechos_activados(self):
+        return self.expert.facts()
+

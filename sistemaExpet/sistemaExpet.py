@@ -9,6 +9,7 @@ class State(rx.State):
     resolucion: str = "1080p"
     recomendacion: str = ""
     regla_activada: str = ""
+    hechos_activados: str = ""
     
     def obtener_recomendacion(self):
         # Crear instancia del sistema experto
@@ -28,6 +29,9 @@ class State(rx.State):
             self.resolucion
         )
 
+        self.hechos_activados = "" 
+        for hecho in sistema_experto.obtener_hechos_activados():
+            self.hechos_activados = str(hecho) + " "
 
 def index():
     return rx.hstack(
@@ -158,6 +162,29 @@ def index():
                             width="100%",
                         ),
                         
+                        # Mostrar la hechos hechos_activados
+                        rx.vstack(
+                            rx.text("Hechos activados:", font_weight="bold", color="gray.700", text_align="left"),
+                            rx.box(
+                                rx.text(
+                                    State.hechos_activados,
+                                    font_family="monospace",
+                                    font_size="0.9rem",
+                                    color="blue.700",
+                                    text_align="center",
+                                ),
+                                bg="blue.50",
+                                padding="1rem",
+                                border_radius="6px",
+                                border="1px solid",
+                                border_color="blue.200",
+                                width="100%",
+                            ),
+                            spacing="2",
+                            align="start",
+                            width="100%",
+                        ),
+
                         spacing="3",
                         align="start",
                         width="100%",
