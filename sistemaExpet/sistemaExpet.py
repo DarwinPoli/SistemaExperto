@@ -29,9 +29,11 @@ class State(rx.State):
             self.resolucion
         )
 
-        self.hechos_activados = "" 
+        # Obtener hechos activados
+        self.hechos_activados = ""
         for hecho in sistema_experto.obtener_hechos_activados():
-            self.hechos_activados = str(hecho) + " "
+            self.hechos_activados += str(hecho) + " "
+            print(self.hechos_activados)
 
 def index():
     return rx.hstack(

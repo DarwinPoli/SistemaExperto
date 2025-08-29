@@ -29,7 +29,7 @@ class SistemaExpertoGPU:
         # Presupuesto alto
         self.expert.build('(defrule gaming-alto-1080p (usuario (uso "gaming") (presupuesto "alto") (resolucion "1080p")) => (assert (recomendacion (gpu "RTX 4070 o RX 7800 XT"))))')
         self.expert.build('(defrule gaming-alto-2k (usuario (uso "gaming") (presupuesto "alto") (resolucion "2k")) => (assert (recomendacion (gpu "RTX 4080 o RX 7900 XT"))))')
-        self.expert.build('(defrule gaming-alto-4k (usuario (uso "gaming") (presupuesto "alto") (resolucion "4k")) => (assert (recomendacion (gpu "RTX 4080, RTX 4090 o RX 7900 XTX"))))')
+        self.expert.build('(defrule gaming-alto-4k (usuario (uso "gaming") (presupuesto "alto") (resolucion "4k")) => (assert (recomendacion (gpu "RTX 5090, RTX 4090 o RX 7900 XTX"))))')
         
         # Reglas Edición
         # Presupuesto bajo
@@ -49,10 +49,10 @@ class SistemaExpertoGPU:
         
         # Reglas IA
         # Presupuesto bajo
-        self.expert.build('(defrule ia-bajo (usuario (uso "IA") (presupuesto "bajo")) => (assert (recomendacion (gpu "RTX 2060 o RTX 3060 (12GB VRAM, opción básica IA)"))))')
+        self.expert.build('(defrule ia-bajo (usuario (uso "IA") (presupuesto "bajo")) => (assert (recomendacion (gpu "RTX 3060 o RTX 4060 (12GB VRAM, opción básica IA)"))))')
         
         # Presupuesto medio
-        self.expert.build('(defrule ia-medio (usuario (uso "IA") (presupuesto "medio")) => (assert (recomendacion (gpu "RTX 3080 (10GB VRAM) o RTX 3090 (24GB VRAM)"))))')
+        self.expert.build('(defrule ia-medio (usuario (uso "IA") (presupuesto "medio")) => (assert (recomendacion (gpu "RTX 4090 (24 GB VRAM) o RTX 3090 (24GB VRAM)"))))')
         
         # Presupuesto alto
         self.expert.build('(defrule ia-alto (usuario (uso "IA") (presupuesto "alto")) => (assert (recomendacion (gpu "RTX 5090 (32GB VRAM GDDR7, ideal IA avanzada)"))))')
@@ -80,6 +80,7 @@ class SistemaExpertoGPU:
         
         # Obtener la recomendación
         for fact in self.expert.facts():
+            print(fact)
             if fact.template.name == "recomendacion":
                 return fact['gpu']
         
