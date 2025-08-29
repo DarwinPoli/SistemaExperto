@@ -1,8 +1,6 @@
 import reflex as rx
 from .sistema_experto import SistemaExpertoGPU
 
-
-
 class State(rx.State):
     uso: str = "gaming"
     presupuesto: str = "medio"

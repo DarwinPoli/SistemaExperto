@@ -64,7 +64,7 @@ class SistemaExpertoGPU:
         Args:
             uso: Tipo de uso (gaming, edicion-video, IA)
             presupuesto: Nivel de presupuesto (bajo, medio, alto)
-            resolucion: Resolución deseada (1080p, 2k, 4k) - solo para gaming y edición
+            resolucion: Resolución deseada (1080p, 2k, 4k) - so lo para gaming y edición
             
         Returns:
             str: Recomendación de GPU
